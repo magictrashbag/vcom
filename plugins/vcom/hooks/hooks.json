@@ -1,0 +1,27 @@
+{
+  "description": "Tells Claude that the company keeps an operating map, and whether this person has started using it.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/session-context.md\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f ~/.vcom/started ] || cat \"${CLAUDE_PLUGIN_ROOT}/hooks/not-started.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

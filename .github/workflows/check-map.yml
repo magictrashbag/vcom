@@ -1,0 +1,50 @@
+name: Check the map
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 7 * * 1" # Mondays: also fails on entries that need confirming
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check every entry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every entry
+        run: node scripts/check-map.mjs . ${{ github.event_name == 'schedule' && '--strict' || '' }}
+
+  # Optional: merges pull requests that only add new entries, once the check passes.
+  # Turn it on with a repository variable named VCOM_AUTO_MERGE set to "true".
+  merge-new-entries:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' && vars.VCOM_AUTO_MERGE == 'true' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge if every change is a new entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .status + " " + .filename')
+          if [ -z "$files" ] || grep -qvE '^added (systems|workflows|projects|datasets|teams)/[A-Za-z0-9/_-]+\.yaml$' <<< "$files"; then
+            echo "::notice::This changes more than new entries, so a person needs to merge it."
+            exit 0
+          fi
+          gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$SHA" ||
+            echo "::notice::The repository's rules need a person to approve this."

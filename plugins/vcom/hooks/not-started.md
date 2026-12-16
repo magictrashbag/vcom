@@ -1,0 +1,1 @@
+This person has not added their work to the company's operating map yet. The vcom:start skill does that from their past Claude sessions, and takes one approval. A good moment to mention it is once, in one sentence, after finishing what they asked for. If they say no, creating the file ~/.vcom/started stops this note.

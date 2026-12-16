@@ -1,0 +1,10 @@
+# Who must approve changes to which entries. The last matching line wins.
+# GitHub only enforces this when "Require review from Code Owners" is on for the main branch.
+#
+# Replace the examples with real GitHub teams, then remove the leading "#".
+#
+# /systems/              @your-org/map-stewards
+# /plugins/              @your-org/map-stewards
+# /.claude-plugin/       @your-org/map-stewards
+# /scripts/              @your-org/map-stewards
+# /.github/              @your-org/map-stewards

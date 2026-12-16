@@ -1,0 +1,12 @@
+{
+  "name": "vcom",
+  "description": "The company's operating map and the Claude plugin that keeps it current.",
+  "owner": { "name": "VCOM map steward" },
+  "plugins": [
+    {
+      "name": "vcom",
+      "source": "./plugins/vcom",
+      "description": "Checks the company's operating map before work starts and updates it when work ends."
+    }
+  ]
+}

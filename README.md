@@ -17,8 +17,8 @@ Claude installs the plugin, reads the titles and opening requests of your past s
 
 Follow these when someone asks you to install VCOM from this repository or folder.
 
-1. Get a copy. For a repository address, clone it to `~/.vcom/map`, or run `git pull --ff-only` if that copy exists. For a local folder, use it where it is.
-2. Install the plugin, unless `plugins/vcom/skills/check/references/company.md` says the map repository is `NOT SET`. In that case the company has no map yet, and the start skill installs the plugin after creating it. To install: `claude plugin marketplace add <address or folder>`, then `claude plugin install vcom@vcom`. If the `claude` command is missing, continue without it and tell the person at the end that the plugin still needs to be added.
+1. Get a copy. For a repository address, clone it to `~/.vcom/map`, or run `git pull --ff-only` if that copy exists. For a local folder, use it where it is. Then look at `plugins/vcom/skills/check/references/company.md`. If it says the map repository is `NOT SET`, this is the starter and the company has no map yet, so move a copy you just cloned to `~/.vcom/starter`. The new map will need `~/.vcom/map`.
+2. Install the plugin, unless this is the starter. The start skill installs it after creating the map. To install: `claude plugin marketplace add <address or folder>`, then `claude plugin install vcom@vcom`. If the `claude` command is missing, continue without it and tell the person at the end that the plugin still needs to be added.
 3. The plugin does not load until the session is reloaded, so do not wait for it. Read `plugins/vcom/skills/start/SKILL.md` in the copy and follow it now.
 
 ## What is read and what is shared

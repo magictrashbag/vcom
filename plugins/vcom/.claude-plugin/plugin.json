@@ -1,7 +1,7 @@
 {
   "name": "vcom",
   "displayName": "VCOM",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Checks the company's operating map before work starts and updates it when work ends.",
   "author": { "name": "VCOM map steward" },
   "keywords": ["operations", "documentation", "ownership"]

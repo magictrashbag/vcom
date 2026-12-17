@@ -15,7 +15,9 @@ The sentence is the same for everyone. Claude installs the plugin, reads the tit
 - **If your company has a map,** your work goes to its steward as a pull request to approve.
 - **If it does not,** Claude creates one as a separate private repository, with your work as the first entries.
 
-You need Git and access to the repository. Signing in once with `gh auth login` covers both reading and adding.
+You need Git, a GitHub account signed in with `gh auth login`, and access to your company's map if it already has one.
+
+The map is always a separate, private repository. Never add company entries to this public one.
 
 ## Instructions for Claude
 

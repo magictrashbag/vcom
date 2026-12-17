@@ -89,7 +89,7 @@ Run `node scripts/check-map.mjs .` in the map copy if Node is installed, and fix
 **Creating a map:**
 
 1. In `plugins/vcom/skills/check/references/company.md`, set the repository's full URL and the steward, which is this person's role unless they say otherwise.
-2. In `README.md`, replace `magictrashbag/vcom` and `your-org/your-map` with the new map's `organization/repository` everywhere they appear.
+2. In `README.md`, remove the sentence about this public repository, and replace `magictrashbag/vcom` and `your-org/your-map` with the new map's `organization/repository` everywhere they appear.
 3. Run `git init -b main`, make one commit, create the **private** repository and push, for example with `gh repo create <organization/repository> --private --source . --push`. Then label it so that colleagues' Claude can find it: `gh repo edit <organization/repository> --add-topic vcom-map`.
 4. Install the plugin from the new repository, so that it updates along with the map: `claude plugin marketplace add <organization/repository>`, then `claude plugin install vcom@vcom`. If a marketplace named `vcom` is already there from the starter, run `claude plugin marketplace remove vcom` first.
 

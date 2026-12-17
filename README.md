@@ -1,25 +1,28 @@
-# VCOM starter
+# VCOM: Version Controlled Operating Map
 
-A company's operating map, and the Claude plugin that keeps it current. One private Git repository holds both.
+VCOM is a shared map of what a company runs, who owns it and what depends on it. Claude checks the map before new work starts and updates it when the work is done.
 
-## Start
+This repository has everything: the [paper](PAPER.md) that explains the approach, the Claude plugin, and the starting point for your company's own map.
+
+## Install
 
 Open Claude Code, in the terminal or the desktop app's Code tab, and say:
 
-> **Install VCOM from https://github.com/your-org/your-map and add my work to the map.**
+> **Install VCOM from https://github.com/magictrashbag/vcom and add my work to the map.**
 
-Claude installs the plugin, reads the titles and opening requests of your past sessions on this computer, and shows you the entries it would add. You answer one message. Claude then makes your first commit.
+The sentence is the same for everyone. Claude installs the plugin, reads the titles and opening requests of your past sessions on this computer, and shows you what it would add. You answer one message, and Claude makes your first commit.
 
-- **First person in the company?** Use this starter folder's address or location instead. Claude creates the company's private map and gives you the sentence to send to everyone else.
-- **You need** Git and access to the repository. Signing in once with `gh auth login` covers both reading and adding.
+- **If your company has a map,** your work goes to its steward as a pull request to approve.
+- **If it does not,** Claude creates one as a separate private repository, with your work as the first entries.
+
+You need Git and access to the repository. Signing in once with `gh auth login` covers both reading and adding.
 
 ## Instructions for Claude
 
 Follow these when someone asks you to install VCOM from this repository or folder.
 
-1. Get a copy. For a repository address, clone it to `~/.vcom/map`, or run `git pull --ff-only` if that copy exists. For a local folder, use it where it is. Then look at `plugins/vcom/skills/check/references/company.md`. If it says the map repository is `NOT SET`, this is the starter and the company has no map yet, so move a copy you just cloned to `~/.vcom/starter`. The new map will need `~/.vcom/map`.
-2. Install the plugin, unless this is the starter. The start skill installs it after creating the map. To install: `claude plugin marketplace add <address or folder>`, then `claude plugin install vcom@vcom`. If the `claude` command is missing, continue without it and tell the person at the end that the plugin still needs to be added.
-3. The plugin does not load until the session is reloaded, so do not wait for it. Read `plugins/vcom/skills/start/SKILL.md` in the copy and follow it now.
+1. Get a copy. For a repository address, clone it to a new temporary folder. For a local folder, use it where it is.
+2. Read `plugins/vcom/skills/start/SKILL.md` in that copy and follow it now. It finds or creates the company's map and installs the plugin from there. Do not install the plugin from a starter, where `plugins/vcom/skills/check/references/company.md` says the map repository is `NOT SET`.
 
 ## What is read and what is shared
 
@@ -70,6 +73,7 @@ Claude asks before it adds anything to the map, and it never merges a change its
 | Path | Contents |
 | --- | --- |
 | `systems/` `workflows/` `projects/` `datasets/` `teams/` | The map. One file per entry. |
+| `PAPER.md` | The paper: the reasoning, the rollout plan and the data model. |
 | `plugins/vcom/` | The plugin. Company settings are in `skills/check/references/company.md`. |
 | `scripts/` | The checks. Run `node scripts/check-map.mjs .` to check every entry. |
 | `.github/workflows/check-map.yml` | Runs the checks on every pull request, and looks for stale entries every Monday. |

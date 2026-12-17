@@ -13,8 +13,20 @@ Read `../check/references/entry-format.md` before writing entries. Everything yo
 
 Look at "Map repository" in `../check/references/company.md`.
 
-- **It has an address:** the company has a map, and this person is joining it. Keep a copy at `~/.vcom/map`: clone it, or run `git pull --ff-only` if it is already there.
-- **It says `NOT SET`:** there is no map yet, and this person is creating it. Copy this starter folder to `~/.vcom/map`, without its `.git` folder if it has one. If `~/.vcom/map` already exists, stop and ask before touching it.
+**It has an address:** the company has a map, and this person is joining it.
+
+**It says `NOT SET`:** this is the starter, which everyone can be sent. Look for a map the company already has before creating one, because a second map defeats the purpose:
+
+1. Look at the same file in `~/.vcom/map`, if that folder exists. If it has an address, this person already uses that map.
+2. Otherwise run `gh search repos --topic vcom-map --visibility private,internal --json fullName,description`. It lists the maps this person can open.
+
+- **One map for this company:** they are joining it. Name it in step 4, so they can correct you.
+- **Several maps:** ask which one before going further.
+- **None:** this person is creating the map. Say in step 4 that you found none, and that if the company has one they should ask its steward for access instead.
+
+**To join,** keep a copy at `~/.vcom/map`: clone the map, or run `git pull --ff-only` if it is already there. From here on, use the `company.md` in that copy. If the plugin is not installed from the map, install it: `claude plugin marketplace add <map address>`, then `claude plugin install vcom@vcom`. If a marketplace named `vcom` points somewhere else, run `claude plugin marketplace remove vcom` first. If the `claude` command is missing, carry on and tell the person at the end that the plugin still needs to be added.
+
+**To create,** copy the whole starter to `~/.vcom/map`, without its `.git` folder. An installed plugin holds only part of the starter, so if this skill is running from one, clone https://github.com/magictrashbag/vcom to a temporary folder and copy that. If `~/.vcom/map` already exists, stop and ask before touching it.
 
 If Git is missing or the repository refuses access, say exactly what is needed (Git, a GitHub sign-in with `gh auth login`, or access from the map steward) and stop.
 
@@ -77,8 +89,8 @@ Run `node scripts/check-map.mjs .` in the map copy if Node is installed, and fix
 **Creating a map:**
 
 1. In `plugins/vcom/skills/check/references/company.md`, set the repository's full URL and the steward, which is this person's role unless they say otherwise.
-2. Replace `your-org/your-map` in `README.md` everywhere it appears.
-3. Run `git init -b main`, make one commit, create the **private** repository and push, for example with `gh repo create <organization/repository> --private --source . --push`.
+2. In `README.md`, replace `magictrashbag/vcom` and `your-org/your-map` with the new map's `organization/repository` everywhere they appear.
+3. Run `git init -b main`, make one commit, create the **private** repository and push, for example with `gh repo create <organization/repository> --private --source . --push`. Then label it so that colleagues' Claude can find it: `gh repo edit <organization/repository> --add-topic vcom-map`.
 4. Install the plugin from the new repository, so that it updates along with the map: `claude plugin marketplace add <organization/repository>`, then `claude plugin install vcom@vcom`. If a marketplace named `vcom` is already there from the starter, run `claude plugin marketplace remove vcom` first.
 
 Then create the file `~/.vcom/started` containing today's date, so the person is not asked again. Create it as well if they decline.

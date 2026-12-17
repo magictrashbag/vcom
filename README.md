@@ -80,3 +80,7 @@ Claude asks before it adds anything to the map, and it never merges a change its
 | `scripts/` | The checks. Run `node scripts/check-map.mjs .` to check every entry. |
 | `.github/workflows/check-map.yml` | Runs the checks on every pull request, and looks for stale entries every Monday. |
 | `vcom.json` | Days before an entry needs confirming (90) and before a claim counts as quiet (30). |
+
+## License
+
+The starter, the plugin and the paper are available under the [MIT License](LICENSE). It does not cover the entries a company adds to its own map.

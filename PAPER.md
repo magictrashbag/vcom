@@ -56,20 +56,23 @@ The three pillars form a loop around one repository. The skill reads it before w
 **Every piece of work reads the map first and updates it last**
 
 ```mermaid
-flowchart LR
-    request["<b>Request</b><br/>An employee asks an<br/>agent for something"]
-    check["<b>Pre-work check</b><br/>The skill searches<br/>the map first"]
-    decision["<b>Decision</b><br/>Reuse, align with an<br/>owner, or build new"]
-    work["<b>Work</b><br/>Done with owners and<br/>context in hand"]
-    update["<b>Map update</b><br/>The skill drafts a<br/>change for review"]
-    review["<b>Review</b><br/>Checks run; owners<br/>approve key changes"]
-    repo[("<b>Repository</b><br/>The graph, stored as<br/>manifests in Git")]
-    platform["<b>Visual platform</b><br/>People browse the<br/>same graph"]
+flowchart TB
+    request["<b>Request</b><br/>An employee asks an agent"]
+    check["<b>Pre-work check</b><br/>The skill searches the map"]
+    decision["<b>Decision</b><br/>Reuse, align or build new"]
+    work["<b>Work</b><br/>Owners and context in hand"]
+    update["<b>Map update</b><br/>The skill drafts a change"]
+    review["<b>Review</b><br/>Checks run, owners approve"]
+    repo[("<b>Repository</b><br/>The map, stored in Git")]
+    platform["<b>Visual platform</b><br/>People browse the map"]
 
-    request --> check --> decision --> work --> update --> review --> repo --> platform
-    check -->|query| repo
-    repo -->|matches| check
+    request --> check
+    check <-->|query and matches| repo
+    check --> decision
     decision -->|claim the work| repo
+    decision --> work --> update --> review
+    review -->|approved change| repo
+    repo --> platform
 ```
 
 **One source of truth.** The visual platform stores no operational data of its own. It draws the approved version in the repository, so people and agents work from the same map, apart from the short delay while the platform syncs.
